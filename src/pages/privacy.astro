@@ -9,19 +9,21 @@ const canonical = "https://appealairportpcn.co.uk/privacy/";
 
 <BaseLayout title={title} description={description} canonical={canonical}>
 
-  <header class="page-banner">
-    <nav class="breadcrumb">
-      <div class="wrap"><a href="/">Home</a><span>›</span><a href="/privacy/">Privacy Policy</a></div>
-    </nav>
+  <header class="ancillary-page-header">
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="page-banner-meta">Last Updated: <span data-current-month-year>{currentMonthYear}</span></p>
+      <div class="ancillary-page-meta-row">
+        <p class="ancillary-page-updated">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5" /><path d="M5 2v3M11 2v3M2 6.5h12" /></svg>
+          <span>Updated <time data-current-month-year>{currentMonthYear}</time></span>
+        </p>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <div class="privacy-page">
+      <div class="privacy-page ancillary-page-content">
 
         <p>Appeal Airport PCN is an independent informational website providing free public information relating to airport drop-off charge appeals.</p>
 

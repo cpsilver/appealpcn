@@ -43,9 +43,18 @@ const svgClipboard = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBo
 <!-- HERO -->
 <section class="home-hero">
   <div class="wrap">
-    <p class="home-hero-tag">Updated <span data-current-month-year>{currentMonthYear}</span> · Free to Appeal</p>
     <h1>Beat Your Airport<br/><span>Drop-Off Charge</span></h1>
-    <p class="hero-sub">Free appeal templates for UK airports. Strong legal grounds. Copy and send in minutes.</p>
+    <p class="hero-sub">Free appeal templates for UK airports. Strong legal grounds.<br/>Copy and send in minutes.</p>
+    <div class="home-hero-meta">
+      <span class="home-hero-meta-item">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5" /><path d="M5 2v3M11 2v3M2 6.5h12" /></svg>
+        <span>Updated <time data-current-month-year>{currentMonthYear}</time></span>
+      </span>
+      <span class="home-hero-meta-item">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="m5 8.1 2 2 4-4.2" /></svg>
+        <span>Free to Appeal</span>
+      </span>
+    </div>
   </div>
 </section>
 

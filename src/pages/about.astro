@@ -17,18 +17,21 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
-  <header class="page-banner about-banner">
-    <nav class="breadcrumb">
-      <div class="wrap"><a href="/">Home</a><span>›</span><a href="/about/">About</a></div>
-    </nav>
+  <header class="ancillary-page-header">
     <div class="wrap">
       <h1>About Us</h1>
-      <p class="page-banner-meta">Free Parking Appeal Resources for UK Drivers</p>
+      <p class="hero-sub">Free parking appeal resources for UK drivers.</p>
+      <div class="ancillary-page-meta-row about-contact-row">
+        <a class="ancillary-page-meta-item" href="/contact/">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" /><path d="m2.5 4 5.5 4.5L13.5 4" /></svg>
+          <span>Contact us</span>
+        </a>
+      </div>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <article class="blog-post about-content">
+      <article class="blog-post ancillary-page-content">
         <p>Airports charge you to drop someone off. Miss the payment and you get a PCN.</p>
         <p>I think they're unfair, and unenforceable. This site helps you challenge them. For free.</p>
 
@@ -83,7 +86,10 @@ const schema = {
         <h2>Disclaimer</h2>
         <p>Everything on this site is general information. It isn't legal advice. If your case is complicated, or a court claim arrives, talk to Citizens Advice or a solicitor.</p>
 
-        <p><em>Last updated: <span data-current-month-year>{currentMonthYear}</span></em></p>
+        <p class="ancillary-page-updated">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5" /><path d="M5 2v3M11 2v3M2 6.5h12" /></svg>
+          <span>Updated <time data-current-month-year>{currentMonthYear}</time></span>
+        </p>
       </article>
     </div>
   </main>
