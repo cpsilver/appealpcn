@@ -1,15 +1,17 @@
 ---
 import '../styles/global.css';
+import RelatedArticles from '../components/RelatedArticles.astro';
 
 interface Props {
   title: string;
   description: string;
   canonical: string;
   currentPage?: string;
+  ogType?: 'website' | 'article';
   schema?: object | object[];
 }
 
-const { title, description, canonical, currentPage, schema } = Astro.props;
+const { title, description, canonical, currentPage, ogType = 'article', schema } = Astro.props;
 
 const airports = [
   { href: '/heathrow-drop-off-charge-appeal/', label: 'Heathrow', key: 'heathrow' },
@@ -43,7 +45,7 @@ const schemas = schema ? (Array.isArray(schema) ? [...schema, defaultOrg] : [sch
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content="https://appealairportpcn.co.uk/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -111,6 +113,7 @@ const schemas = schema ? (Array.isArray(schema) ? [...schema, defaultOrg] : [sch
   </header>
 
   <slot />
+  <RelatedArticles />
 
   <footer class="site-footer">
     <div class="wrap">

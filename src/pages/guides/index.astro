@@ -22,30 +22,152 @@ const posts = [
   { href: '/guides/report-times24-code-breach/', title: "How to report a parking company if you think it broke the Code", desc: "Who to tell, in what order, and what to include if you think a parking company broke the Code." },
   { href: '/guides/new-private-parking-code/', title: "The new Private Parking Code of Practice: what changes for drivers", desc: "What the government Code changes for airport drop-off drivers from 21 December 2026, and what it leaves as it is." },
 ];
+
+const guideGroups = [
+  {
+    title: "The core argument",
+    hrefs: [
+      '/guides/what-is-pofa-and-why-it-matters/',
+      '/guides/relevant-land-airport-pcns/',
+      '/guides/keeper-liability/',
+    ],
+  },
+  {
+    title: "Other grounds",
+    hrefs: [
+      '/guides/new-private-parking-code/',
+      '/guides/five-minute-consideration-period/',
+      '/guides/bpa-code-of-practice-signage/',
+      '/guides/thornton-v-shoe-lane-parking/',
+    ],
+  },
+  {
+    title: "Appealing",
+    hrefs: [
+      '/guides/what-responses-to-expect/',
+      '/guides/driving-licence-request/',
+      '/guides/elliott-v-loake-why-it-doesnt-make-you-liable-as-the-keeper/',
+      '/guides/what-is-the-ias/',
+      '/guides/what-is-popla/',
+      '/guides/fake-airport-pcn-payment-sites/',
+    ],
+  },
+  {
+    title: "Taking it further",
+    hrefs: [
+      '/guides/fight-back-airport-drop-off-charges/',
+      '/guides/report-times24-code-breach/',
+    ],
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical}>
+<BaseLayout title={title} description={description} canonical={canonical} ogType="website">
 
   <header class="page-banner guides-index-banner">
   <section class="guides-index-hero">
     <div class="wrap">
       <h1>Guides</h1>
-      <p class="hero-sub">Plain-English explainers to airport drop-off PCNs. Here you'll find topics on the law, the rules, and the cases that mean airport drop-off charges are unenforcable.</p>
+      <p class="hero-sub">Plain-English explainers to airport drop-off PCNs. Here you'll find topics on the law, the rules, and the cases that mean airport drop-off charges are unenforceable.</p>
     </div>
   </section>
   </header>
 
   <main>
     <div class="wrap why-works-list">
-      <div class="blog-grid">
-        {posts.map(({ href, title, desc }) => (
-          <a href={href} class="blog-card">
-            <h3>{title}</h3>
-            <p>{desc}</p>
-            <span class="airport-card-arrow">Read more →</span>
-          </a>
-        ))}
-      </div>
+      <details class="guides-index-topic-box">
+        <summary>Browse guides by topic</summary>
+        <nav class="guides-index-topic-groups" aria-label="Browse guides by topic">
+          <section>
+            <h3>The core argument</h3>
+            <ul>
+              <li>
+                <a href="/guides/what-is-pofa-and-why-it-matters/">What is POFA, and why it matters</a>
+                <ul class="guides-index-subtopics">
+                  <li><a href="/guides/relevant-land-airport-pcns/">Relevant land at airports</a></li>
+                  <li><a href="/guides/keeper-liability/">Keeper liability</a></li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h3>Other grounds</h3>
+            <ul>
+              <li>
+                <a href="/guides/new-private-parking-code/">The new Private Parking Code of Practice</a>
+                <ul class="guides-index-subtopics">
+                  <li><a href="/guides/five-minute-consideration-period/">The consideration period</a></li>
+                  <li><a href="/guides/bpa-code-of-practice-signage/">Signage</a></li>
+                </ul>
+              </li>
+              <li><a href="/guides/thornton-v-shoe-lane-parking/">Thornton v Shoe Lane Parking</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Appealing</h3>
+            <ul>
+              <li>
+                <a href="/guides/what-responses-to-expect/">What response can you expect from your appeal?</a>
+                <ul class="guides-index-subtopics">
+                  <li><a href="/guides/driving-licence-request/">If they ask for your driving licence</a></li>
+                  <li><a href="/guides/elliott-v-loake-why-it-doesnt-make-you-liable-as-the-keeper/">Elliott v Loake</a></li>
+                </ul>
+              </li>
+              <li><a href="/guides/what-is-the-ias/">What is the IAS?</a></li>
+              <li><a href="/guides/what-is-popla/">What is POPLA?</a></li>
+              <li><a href="/guides/fake-airport-pcn-payment-sites/">Fake airport PCN payment sites: how to spot them</a></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Taking it further</h3>
+            <ul>
+              <li><a href="/guides/fight-back-airport-drop-off-charges/">Fight back: tell the government</a></li>
+              <li><a href="/guides/report-times24-code-breach/">How to report Times24 for a Code breach</a></li>
+            </ul>
+          </section>
+        </nav>
+      </details>
+
+      {guideGroups.map(({ title, hrefs }) => (
+        <section class="guides-index-section">
+          <h2>{title}</h2>
+          <div class="blog-grid">
+            {posts.filter(({ href }) => hrefs.includes(href)).map(({ href, title, desc }) => (
+              <a href={href} class="blog-card">
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <span class="airport-card-arrow">Read more →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="guides-index-newest">
+        <h2>Newest guides</h2>
+        <ul>
+          <li>
+            <a href="/guides/new-private-parking-code/">The new Private Parking Code of Practice</a>
+            <time datetime="2026-11-26">November 26, 2026</time>
+          </li>
+          <li>
+            <a href="/guides/report-times24-code-breach/">How to report Times24 for a Code breach</a>
+            <time datetime="2026-11-26">November 26, 2026</time>
+          </li>
+          <li>
+            <a href="/guides/fight-back-airport-drop-off-charges/">Fight back: tell the government</a>
+            <time datetime="2026-11-26">November 26, 2026</time>
+          </li>
+          <li>
+            <a href="/guides/what-is-the-ias/">What is the IAS?</a>
+            <time datetime="2026-11-24">November 24, 2026</time>
+          </li>
+          <li>
+            <a href="/guides/driving-licence-request/">If they ask for your driving licence</a>
+            <time datetime="2026-11-15">November 15, 2026</time>
+          </li>
+        </ul>
+      </section>
     </div>
   </main>
 
