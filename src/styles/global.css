@@ -700,6 +700,7 @@ body:has(.home-hero) .site-header { border-radius: 0; }
 }
 .tab-letter-body p { margin-bottom: .9rem; }
 .tab-letter-body p:last-child { margin-bottom: 0; }
+.appeal-template-body p { white-space: pre-line; }
 
 .copy-btn,
 .clipboard-btn {

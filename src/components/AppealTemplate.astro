@@ -1,0 +1,120 @@
+---
+import { airports, buildAppealTemplate, type AppealAirport } from '../data/appeal-template';
+
+interface Props {
+  airport: AppealAirport;
+  switchable?: boolean;
+  title?: string;
+  letterId?: string;
+}
+
+const {
+  airport,
+  switchable = false,
+  title = 'Free Appeal Template',
+  letterId = `appeal-template-${airport}`,
+} = Astro.props;
+
+const paragraphs = buildAppealTemplate(airport);
+const svgClipboard = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>`;
+---
+
+{switchable ? (
+  <section class="tabs-card appeal-template" data-appeal-template>
+    <div class="tabs-card-header">
+      <p class="tabs-card-label">Select your airport</p>
+      <div class="tab-bar" role="group" aria-label="Select your airport">
+        {airports.map(({ key, label }) => (
+          <button
+            type="button"
+            class:list={['tab-btn', { active: key === airport }]}
+            aria-pressed={key === airport ? 'true' : 'false'}
+            data-airport={key}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="tab-letter-body appeal-template-body" data-template-body>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="tab-letter-footer">
+      <button type="button" class="clipboard-btn">
+        <Fragment set:html={svgClipboard} /> Copy to clipboard
+      </button>
+      <span class="clipboard-hint">Paste into your appeal form or email, no editing needed</span>
+      <span class="appeal-template-status" aria-live="polite"></span>
+    </div>
+  </section>
+) : (
+  <div class="letter-card appeal-template" id={`template-${letterId}`} data-appeal-template>
+    <div class="letter-card-header">
+      <h2>{title}</h2>
+      <span class="airport-pill">{airports.find(({ key }) => key === airport)?.label} Airport</span>
+    </div>
+    <div class="letter-body appeal-template-body" data-template-body>
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="letter-footer">
+      <button type="button" class="clipboard-btn">
+        <Fragment set:html={svgClipboard} /> Copy to clipboard
+      </button>
+      <span class="clipboard-hint">Paste into your appeal form or email, no editing needed</span>
+      <span class="appeal-template-status" aria-live="polite"></span>
+    </div>
+  </div>
+)}
+
+<script>
+  import { airports, buildAppealTemplate } from '../data/appeal-template';
+
+  const successIcon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:15px;height:15px"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>';
+
+  document.querySelectorAll<HTMLElement>('[data-appeal-template]').forEach((template) => {
+    const body = template.querySelector<HTMLElement>('[data-template-body]');
+    const copyButton = template.querySelector<HTMLButtonElement>('.clipboard-btn');
+    const hint = template.querySelector<HTMLElement>('.clipboard-hint');
+    const status = template.querySelector<HTMLElement>('.appeal-template-status');
+    if (!body || !copyButton || !hint || !status) return;
+
+    template.querySelectorAll<HTMLButtonElement>('[data-airport]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedAirport = airports.find(({ key }) => key === button.dataset.airport);
+        if (!selectedAirport) {
+          status.textContent = 'Could not load this airport template. Please reload the page.';
+          return;
+        }
+        const paragraphs = buildAppealTemplate(selectedAirport.key);
+        body.replaceChildren(...paragraphs.map((paragraph) => {
+          const element = document.createElement('p');
+          element.textContent = paragraph;
+          return element;
+        }));
+        template.querySelectorAll<HTMLButtonElement>('[data-airport]').forEach((airportButton) => {
+          const selected = airportButton === button;
+          airportButton.classList.toggle('active', selected);
+          airportButton.setAttribute('aria-pressed', String(selected));
+        });
+      });
+    });
+
+    const originalButton = copyButton.innerHTML;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(body.innerText);
+        copyButton.innerHTML = `${successIcon} Copied!`;
+        hint.textContent = 'Pasted and ready to send';
+        status.textContent = 'Copied to clipboard';
+      } catch {
+        status.textContent = 'Could not copy. Select and copy the template text instead.';
+      }
+
+      window.setTimeout(() => {
+        copyButton.innerHTML = originalButton;
+        hint.textContent = 'Paste into your appeal form or email, no editing needed';
+        status.textContent = '';
+      }, 3000);
+    });
+  });
+</script>

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import AirportPageHeader from '../components/AirportPageHeader.astro';
-import AppealLetter from '../components/AppealLetter.astro';
+import AppealTemplate from '../components/AppealTemplate.astro';
 import AirportSidebar from '../components/AirportSidebar.astro';
 
 const title = "Heathrow Drop-Off Charge Appeal: Free PCN Template";
@@ -76,19 +76,7 @@ const tips = [
               airport="Heathrow"
               integrated
             />
-            <AppealLetter airport="Heathrow Airport">
-              <p>I appeal as the registered keeper of the vehicle. I am not obliged to identify the driver and decline to do so.</p>
-              <p>1. APCOA Parking cannot hold the registered keeper liable for this charge. The drop-off zones at Heathrow Airport are on land under statutory control, including the Heathrow Airport byelaws made under section 63 of the Airports Act 1986. The land is therefore not "relevant land" under paragraph 3(1)(c) of Schedule 4 to the Protection of Freedoms Act 2012 ("POFA"). The POFA keeper liability provisions do not apply, and APCOA has no lawful basis to pursue the registered keeper.</p>
-              <p>2. This charge is not a byelaw penalty. It is a contractual parking charge, which can only be claimed from the driver. If the airport wished to enforce against keepers under its byelaws, that would be a matter for the airport. APCOA does not own the airport and has not said it acts under the byelaws. The Private Parking Code of Practice says operators must make clear whether they are enforcing a byelaw or a contractual obligation (Annex D), and that nothing in the Code overrules byelaws.</p>
-              <p>3. The charge was not brought to the driver's attention before the contract was formed. Under Thornton v Shoe Lane Parking [1971] 2 QB 163, terms that are not brought to the other party's attention before the contract is made do not bind them. APCOA must show that the charge was clearly displayed before the vehicle entered the zone.</p>
-              <p>4. The signage does not comply with section 3 of the Private Parking Code of Practice. In particular:<br>
-                - There was no entrance sign showing that terms apply and whether payment is required (3.1.1 to 3.1.2 and Annex A).<br>
-                - The charge was not shown (3.1.3(j)) or was not in a legible font (3.1.4).<br>
-                - The signs could not be read on approach or in the lighting conditions.<br>
-              Without clear terms shown before the driver committed to entering the zone, no valid contractual offer was made. APCOA is put to strict proof, with dated photographs, of the signs in place at the time.</p>
-              <p>The registered keeper cannot be presumed or inferred to have been the driver, nor pursued under any interpretation of agency law. The Notice to Keeper can only hold the driver liable. Any reliance on Elliott v Loake would not assist: that was a criminal case decided on forensic and other evidence, not a presumption that the keeper was driving. APCOA has produced no evidence of who was driving.</p>
-              <p>I require this PCN to be cancelled and ask for written confirmation.</p>
-            </AppealLetter>
+        <AppealTemplate airport="heathrow" />
 
             <div class="instructions-card">
               <h2>How to use this appeal template</h2>
