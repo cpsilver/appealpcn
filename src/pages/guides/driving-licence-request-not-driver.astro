@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostHeader from '../../components/BlogPostHeader.astro';
+import AppealLetter from '../../components/AppealLetter.astro';
+
+const title = "If a parking company asks for your driving licence and you weren't driving | AppealAirportPCN";
+const description = "A parking company replied to your appeal asking for your driving licence, but you weren't the driver? Here's what to send, with a copy-and-paste reply.";
+const canonical = "https://appealairportpcn.co.uk/guides/driving-licence-request-not-driver/";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "If a parking company asks for your driving licence and you weren't driving",
+  "description": description,
+  "mainEntityOfPage": canonical,
+  "author": { "@type": "Organization", "name": "AppealAirportPCN" },
+  "publisher": { "@type": "Organization", "name": "AppealAirportPCN.co.uk" },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09"
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <BlogPostHeader
+    title="If a parking company asks for your driving licence and you weren't driving"
+    breadcrumbLabel="Driving licence: keeper wasn't driving"
+    breadcrumbHref="/guides/driving-licence-request-not-driver/"
+  />
+  <main>
+    <div class="wrap">
+      <article class="blog-post">
+        <p>You've appealed an airport PCN as the registered keeper, and the operator has written back. It wants a copy of the Photo ID section of your driving licence, so it can compare it with the images it holds of the driver. It puts the notice on hold for 14 days while you reply.</p>
+        <p>If you really weren't driving, you can send a redacted copy and say so. A template is further down.</p>
+        <p>If you don't want to send your licence, or if you were the driver but would rather not say, read <a href="/guides/driving-licence-request/">What to do if a parking company asks for your driving licence</a> instead.</p>
+        <p>This works where byelaws cover parking at the airport. <a href="/">Our airport pages say which airports we've confirmed.</a></p>
+
+        <h2>What to do</h2>
+        <ol>
+          <li>Reply within the 14 days in the operator's letter. That deadline is the operator's own, so don't leave it to the last day.</li>
+          <li>Send a redacted copy of the Photo ID section of your licence, and say again that you weren't driving and won't be naming the driver.</li>
+          <li>Ask them to delete the copy once your appeal is decided.</li>
+        </ol>
+
+        <h2>Why this works</h2>
+        <p>At airports where byelaws cover parking, the land isn't "relevant land" under the Protection of Freedoms Act. Land where parking is under statutory control is excluded, and byelaws count as statutory provisions. The keeper liability rules only apply to relevant land. So the operator can't hold you liable just because the car is registered to you. Its only route is to show that you were the one driving. If its own images show someone who clearly isn't you, that route is closed. <a href="https://www.legislation.gov.uk/ukpga/2012/9/schedule/4/data.html" target="_blank" rel="noreferrer">Read Schedule 4 of the Protection of Freedoms Act 2012.</a></p>
+
+        <h2>How to redact your licence</h2>
+        <p>Black out your licence number, your address and your date of birth. Use a solid box, not a blur, and save the result as a new image so the original details can't be recovered. Send only the Photo ID section they asked for, and attach it yourself.</p>
+        <p>If they come back asking for an unredacted copy, we think you can decline.</p>
+
+        <AppealLetter title="A reply you can copy and send" letterId="driving-licence-not-driver-reply">
+          <p>I am not obliged to provide my driving license. I am supplying it once, voluntarily, so that you can check this appeal. Please compare it with your images, which will clearly show that I am not the person driving.</p>
+          <p>A parking charge is payable by the driver. You have no evidence that I was driving and you cannot pursue me as keeper. Please cancel the Parking Charge Notice and confirm in writing.</p>
+          <p>Use the attached image for no other purpose and delete it, and any copies, as soon as it is no longer needed for this appeal. Under Article 17 of the UK GDPR, I ask you to confirm in writing within one month that this has been done.</p>
+        </AppealLetter>
+
+        <h2>If someone else drives your car</h2>
+        <p>This happens a lot in households. You own the car and your partner drives it, so any notice comes to you as the registered keeper. The steps are the same. Appeal as the keeper, say you weren't driving, decline to name the driver, and send the redacted licence if they ask for it.</p>
+
+        <h2>If they reject it</h2>
+        <p>You can take it to the IAS or POPLA, depending on the operator. Our guides <a href="/guides/what-is-the-ias/">What is the IAS?</a> and <a href="/guides/what-is-popla/">What is POPLA?</a> explain how.</p>
+
+        <details class="sources-section">
+          <summary>Sources</summary>
+          <ol>
+            <li>Protection of Freedoms Act 2012, Schedule 4. <strong>Primary.</strong> <a href="https://www.legislation.gov.uk/ukpga/2012/9/schedule/4/data.html" target="_blank" rel="noreferrer">Legislation.gov.uk</a></li>
+            <li>Information Commissioner's Office, right to erasure. <strong>Primary.</strong> <a href="https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/individual-rights/right-to-erasure" target="_blank" rel="noreferrer">ICO</a></li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

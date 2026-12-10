@@ -18,6 +18,7 @@ const pages = [
   { url: 'guides/what-responses-to-expect/', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.7' },
   { url: 'guides/fake-airport-pcn-payment-sites/', lastmod: '2026-10-01', changefreq: 'monthly', priority: '0.7' },
   { url: 'guides/driving-licence-request/', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.7' },
+  { url: 'guides/driving-licence-request-not-driver/', lastmod: '2026-12-09', changefreq: 'monthly', priority: '0.7' },
   { url: 'guides/what-is-the-ias/', lastmod: '2026-11-24', changefreq: 'monthly', priority: '0.7' },
   { url: 'guides/fight-back-airport-drop-off-charges/', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.7' },
   { url: 'guides/report-times24-code-breach/', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.7' },
