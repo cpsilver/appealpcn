@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostHeader from '../../components/BlogPostHeader.astro';
+import { CODE_START_DATE, CODE_START_DATE_ISO } from '../../data/code';
+
+const title = "How to Appeal an Airport Drop-Off PCN: Step by Step | AppealAirportPCN";
+const description = "Got a PCN for an airport drop-off? Here's how to appeal it, from checking the notice to taking it to the IAS or POPLA, with a free template for each airport.";
+const canonical = "https://appealairportpcn.co.uk/guides/how-to-appeal-an-airport-drop-off-pcn/";
+const codeHasStarted = new Date(CODE_START_DATE_ISO).getTime() <= Date.now();
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Appeal an Airport Drop-Off PCN: Step by Step",
+    "description": description,
+    "mainEntityOfPage": canonical,
+    "author": { "@type": "Organization", "name": "AppealAirportPCN" },
+    "publisher": { "@type": "Organization", "name": "AppealAirportPCN.co.uk" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://appealairportpcn.co.uk/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://appealairportpcn.co.uk/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "How to appeal an airport drop-off PCN", "item": canonical }
+    ]
+  }
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <BlogPostHeader
+    title="How to appeal an airport drop-off PCN: step by step"
+    breadcrumbLabel="Appeal an airport drop-off PCN"
+    breadcrumbHref="/guides/how-to-appeal-an-airport-drop-off-pcn/"
+    updatedDate="20 December 2026"
+  />
+  <main>
+    <div class="wrap">
+      <article class="blog-post">
+        <p>An airport drop-off PCN can feel final, but it isn't. You can appeal it, it costs nothing, and the process is much the same at every airport we cover.</p>
+        <p>The quickest way is to use our free template for your airport. Copy it, add your details and send it to the operator as it is. It's written for registered keepers and already makes the arguments that matter: <a href="/heathrow-drop-off-charge-appeal/">Heathrow</a>, <a href="/gatwick-drop-off-charge-appeal/">Gatwick</a>, <a href="/stansted-drop-off-charge-appeal/">Stansted</a>, <a href="/luton-drop-off-charge-appeal/">Luton</a>, <a href="/manchester-drop-off-charge-appeal/">Manchester</a> and <a href="/birmingham-drop-off-charge-appeal/">Birmingham</a>.</p>
+        <p>The rest of this guide explains what you're sending, what happens next, and what to do if the operator says no. If it does, you can take the appeal to an independent service, the IAS or POPLA, also free.</p>
+
+        <h2>What is an airport drop-off PCN?</h2>
+        <p>It's a Parking Charge Notice from the private company that manages the drop-off zone. It looks official, but a private Parking Charge Notice isn't a fine or a penalty. The company is claiming that you broke the terms on its signs, and it's asking you to pay. <a href="/guides/is-a-private-parking-charge-a-fine/">Our guide to whether a private parking charge is a fine</a> explains the difference.</p>
+        <p>That's different from a council Penalty Charge Notice, which has its own legal process and its own appeals route. Citizens Advice sets out the difference between the two. If your notice comes from a council, this isn't the right guide. If it comes from a parking company, it is.</p>
+        <p>The operator's name is on the notice. Note it down, because it decides which appeals service you'll use later.</p>
+
+        <h2>How long do you have to appeal an airport PCN?</h2>
+        <p>The notice should say how to appeal and by when, so check it first. The new Private Parking Code of Practice says operators must accept an appeal made within 28 days of the notice being delivered (clause 8.3.1). It also says operators must offer at least 40% off if you pay within 14 days (clause 8.2.2). Read what your notice says about the discount if you appeal, and don't leave your appeal until the last day.</p>
+
+        <h2>Step 1: Check the notice</h2>
+        <p>Look for four things:</p>
+        <ul>
+          <li><strong>The operator's name.</strong> It tells you whether you'd later go to the IAS or POPLA.</li>
+          <li><strong>The date, time and place of the alleged event.</strong> Check them against what you remember.</li>
+          <li><strong>Whether it mentions the Protection of Freedoms Act ("POFA").</strong> This is the law that lets an operator claim from the registered keeper in some cases. <a href="/guides/what-is-pofa-and-why-it-matters/">What is POFA, and why does it matter?</a></li>
+          <li><strong>How to appeal.</strong> Some operators want you to use their website, others accept a letter or email.</li>
+        </ul>
+
+        <h2>Step 2: What the template says</h2>
+        <p>You don't need to come up with your own arguments. The template already includes them. Here is what it covers, so you know what you're sending.</p>
+
+        <h3>The operator can't hold you liable as the keeper</h3>
+        <p>This is the main point. Land where parking is under statutory control isn't "relevant land" under POFA, and byelaws count as statutory provisions. If that applies, the keeper liability rules don't, and the operator can only claim from the driver. <a href="/guides/relevant-land-airport-pcns/">Our guide to relevant land at airports</a> and <a href="/guides/keeper-liability/">our guide to keeper liability</a> explain how it works.</p>
+
+        <h3>The charge isn't a byelaw penalty</h3>
+        <p>It's a contractual charge, which can only be claimed from the driver. The template also points out that operators must say whether they're enforcing a byelaw or a contract.</p>
+
+        <h3>The charge wasn't made clear before the contract was formed</h3>
+        <p>A driver is only bound by terms they had a fair chance to see. That's the principle from <a href="/guides/thornton-v-shoe-lane-parking/">Thornton v Shoe Lane Parking</a>, and <a href="/guides/bpa-code-of-practice-signage/">our signage guide</a> covers how it applies to drop-off zones.</p>
+
+        <h3>The keeper can't be presumed to be the driver</h3>
+        <p>The template says the operator has produced no evidence of who was driving, and addresses <a href="/guides/elliott-v-loake-why-it-doesnt-make-you-liable-as-the-keeper/">Elliott v Loake</a>.</p>
+
+        <p>The template doesn't argue that the charge is a penalty. We left that out on purpose. The Supreme Court upheld an £85 charge in <em>ParkingEye v Beavis</em>, so a private operator can recover more than its actual loss. We don't think that argument gets you far.</p>
+
+        <p>If your visit was very short, <a href="/guides/five-minute-consideration-period/">our guide to the consideration period</a> explains why that can matter.</p>
+
+        <h2>Step 3: Send it</h2>
+        <p>Copy the template for your airport and add your details where the operator's form or email asks for them. Send it by the route on the notice, before the deadline. Don't rewrite it or add anything you can't back up.</p>
+        <p>Keep a copy and proof of how and when you sent it, such as a confirmation email or a screenshot.</p>
+        <p>Don't pay while you're appealing unless you've decided to drop the appeal. Paying generally ends your right to appeal.</p>
+
+        <h2>Step 4: Wait for the operator's reply</h2>
+        <p>The new Code gives operators 28 days to respond (clause 8.3.1). Don't read silence as a win. If nothing arrives, chase it in writing. <a href="/guides/what-responses-to-expect/">Our guide to what response you can expect from your appeal</a> shows real replies and how to read them.</p>
+        <p>Some operators write back asking who was driving, or for a copy of your driving licence. If you weren't driving, read <a href="/guides/driving-licence-request-not-driver/">if a parking company asks for your driving licence and you weren't driving</a>. If you were driving and would rather not say, read <a href="/guides/driving-licence-request/">what to do if a parking company asks for your driving licence</a>.</p>
+
+        <h2>Step 5: If they reject it, take it to the IAS or POPLA</h2>
+        <p>A rejection isn't the end. The service you use depends on whether the operator belongs to the BPA or the IPC. BPA operators use POPLA, and IPC operators use the IAS. The rejection letter will say which.</p>
+        <ul>
+          <li><strong>The IAS</strong> is free, and you have 28 days from the rejection. Its decisions bind the operator, not you. See <a href="/guides/what-is-the-ias/">What is the IAS?</a></li>
+          <li><strong>POPLA</strong> needs the 10-digit code from your rejection letter, and you have 28 days. See <a href="/guides/what-is-popla/">What is POPLA?</a></li>
+        </ul>
+        <p>While a second-stage appeal is open, the new Code says the operator must pause enforcement, and it must accept the decision (clauses 8.3.7 and 8.3.8). Check what the rejection letter says about the discount. The new Code says the discounted rate no longer applies if the second-stage appeal is also rejected (clause 8.1.2(d)). No appeal is certain to succeed, so decide with that in mind.</p>
+
+        <h2>Should you pay, ignore it or keep appealing?</h2>
+        <p>If you're confident the charge isn't valid, don't pay just to make the letters stop.</p>
+        <p>Ignoring it is the one option we'd steer you away from. The company will still try to recover the charge. That can mean debt recovery letters and, eventually, a court claim. If you get a claim, you must respond by the date on it. If you don't, you could end up with a county court judgment. Read it the day it arrives.</p>
+
+        <h2>Complaining and taking it further</h2>
+        <p>If you're unhappy with how the operator has handled things, you can complain to it. The new Code says complaints must be acknowledged within 14 days and answered within 28 (section 11). If it doesn't help, <a href="/guides/fight-back-airport-drop-off-charges/">our fight-back guide</a> shows who else to write to, including the Department for Transport, the Competition and Markets Authority and your MP. If your operator is Times24, see <a href="/guides/report-times24-code-breach/">how to report Times24 for a Code breach</a>.</p>
+
+        <h2>A note on the new Code</h2>
+        {codeHasStarted
+          ? <p>The new Private Parking Code of Practice replaced the industry's Single Code on {CODE_START_DATE}. <a href="/guides/new-private-parking-code/">The new Private Parking Code of Practice</a> explains what changes.</p>
+          : <p>The new Private Parking Code of Practice starts on {CODE_START_DATE}. It will replace the industry's Single Code. <a href="/guides/new-private-parking-code/">The new Private Parking Code of Practice</a> explains what changes.</p>
+        }
+        <p>One caution. MoneySavingExpert reports that car parks run under byelaws, including some at airports, fall outside the Code, and that the government is still deciding which rules apply to them. So the Code's protections may not cover every airport drop-off charge. That's why our template leads with the keeper argument.</p>
+
+        <h2>Find your airport</h2>
+        <p><a href="/heathrow-drop-off-charge-appeal/">Heathrow</a>, <a href="/gatwick-drop-off-charge-appeal/">Gatwick</a>, <a href="/stansted-drop-off-charge-appeal/">Stansted</a>, <a href="/luton-drop-off-charge-appeal/">Luton</a>, <a href="/manchester-drop-off-charge-appeal/">Manchester</a> and <a href="/birmingham-drop-off-charge-appeal/">Birmingham</a>: each page has its own template and the airport's own details.</p>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This guide is general information, not legal advice.
+        </div>
+
+        <details class="sources-section">
+          <summary>Sources</summary>
+          <ol>
+            <li><strong>Primary:</strong> Protection of Freedoms Act 2012, Schedule 4. <a href="https://www.legislation.gov.uk/ukpga/2012/9/schedule/4" target="_blank" rel="noreferrer">Legislation.gov.uk</a></li>
+            <li><strong>Primary:</strong> Private Parking Code of Practice, MHCLG. <a href="https://assets.publishing.service.gov.uk/media/6b084c56091d49d03c56c0f8/Private_Parking_Code_of_Practice.pdf" target="_blank" rel="noreferrer">GOV.UK PDF</a></li>
+            <li><strong>Primary:</strong> Before you appeal and FAQs, Independent Appeals Service. <a href="https://theias.org/before-you-appeal" target="_blank" rel="noreferrer">Before you appeal</a>; <a href="https://theias.org/faqs" target="_blank" rel="noreferrer">FAQs</a></li>
+            <li><strong>Primary:</strong> FAQs, POPLA. <a href="https://popla.co.uk/faqs" target="_blank" rel="noreferrer">POPLA</a></li>
+            <li><strong>Primary:</strong> Respond to a court claim for money, GOV.UK. <a href="https://www.gov.uk/respond-to-court-claim-for-money" target="_blank" rel="noreferrer">GOV.UK</a></li>
+            <li><strong>Secondary:</strong> Appealing a parking ticket, Citizens Advice. <a href="https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/appealing-a-parking-ticket/" target="_blank" rel="noreferrer">Citizens Advice</a></li>
+            <li><strong>Secondary:</strong> How to appeal a Parking Charge Notice (PCN), RAC. <a href="https://www.rac.co.uk/drive/advice/driving-advice/how-to-appeal-a-parking-charge-notice-pcn/" target="_blank" rel="noreferrer">RAC</a></li>
+            <li><strong>Secondary:</strong> How to contest a parking ticket, Parkers. <a href="https://www.parkers.co.uk/car-advice/2011/how-to-contest-a-parking-ticket" target="_blank" rel="noreferrer">Parkers</a></li>
+            <li><strong>Secondary:</strong> Government's new Private Parking Code of Practice finalised, MoneySavingExpert, 2 December 2026. <a href="https://www.moneysavingexpert.com/news/2026/12/private-parking-government-code/" target="_blank" rel="noreferrer">MoneySavingExpert</a></li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

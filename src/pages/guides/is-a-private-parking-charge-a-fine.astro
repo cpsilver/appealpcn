@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostHeader from '../../components/BlogPostHeader.astro';
+
+const title = "Is a private parking charge a fine? | AppealAirportPCN";
+const description = "A private parking charge isn't a fine. It's a claim from a company, not a penalty from the government. Here's the difference and what it means for you.";
+const canonical = "https://appealairportpcn.co.uk/guides/is-a-private-parking-charge-a-fine/";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Is a private parking charge a fine? (No, here's the difference)",
+    "description": description,
+    "mainEntityOfPage": canonical,
+    "author": { "@type": "Organization", "name": "AppealAirportPCN" },
+    "publisher": { "@type": "Organization", "name": "AppealAirportPCN.co.uk" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://appealairportpcn.co.uk/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://appealairportpcn.co.uk/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "Is a private parking charge a fine?", "item": canonical }
+    ]
+  }
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+  <BlogPostHeader
+    title="Is a private parking charge a fine? (No, here's the difference)"
+    breadcrumbLabel="Private charge or fine?"
+    breadcrumbHref="/guides/is-a-private-parking-charge-a-fine/"
+    updatedDate="20 December 2026"
+  />
+  <main>
+    <div class="wrap">
+      <article class="blog-post">
+        <p>No, a private parking charge isn't a fine.</p>
+        <p>A fine is a penalty set by law and issued by an authority with the power to impose it. A private parking charge is a company saying you owe it money. It looks official, but the company has no power to make you pay. Only a court can do that.</p>
+        <p>This page explains the difference, and what it means if you've got one in the post. If you've had a charge at an airport, our guide <a href="/guides/how-to-appeal-an-airport-drop-off-pcn/">How to appeal an airport drop-off PCN</a> takes you through what to do next.</p>
+
+        <h2>What counts as a fine?</h2>
+        <p>A fine comes from someone with legal authority. The police issue Fixed Penalty Notices, and councils issue Penalty Charge Notices for things like parking on the street. Citizens Advice separates those from a Parking Charge Notice, which is issued by a landowner or parking company on private land. Council notices follow a process set out in law. If you ignore a council notice, a late penalty can be added. You can appeal to an independent tribunal.</p>
+
+        <h2>What is a private parking charge?</h2>
+        <p>It's a Parking Charge Notice from a private company, such as the operator of an airport drop-off zone. The company says the signs set out terms, and that you broke them. It then asks you to pay. A private Parking Charge Notice isn't a fine or a penalty, even though it uses the same initials as a council Penalty Charge Notice.</p>
+        <p>The easiest way to think about it is as an invoice. Private parking companies aren't legally empowered to issue fines, so treat the notice as an invoice.</p>
+
+        <h2>Can a private company force you to pay?</h2>
+        <p>Not by itself. It can send letters, offer a discount for quick payment and pass your details to debt collectors. But a private company can't impose the charge on you. If it wants to be paid, it has to pursue you through the courts. That means it has to bring a claim and prove its case. It also can't prosecute you.</p>
+        <p>That doesn't mean you can ignore it. Courts do hear these claims, and operators sometimes win. In <em>ParkingEye v Beavis</em>, the Supreme Court held that a private operator can recover more than its actual loss. So "it's not a fine" is true, but it isn't the whole story. If a claim does arrive, you must respond by the date on it.</p>
+
+        <h2>Why does it look like a fine?</h2>
+        <p>Often because of how it's written. Official-looking letters, urgent language and the word "penalty" make it feel like something you must pay. We think that wording leaves a lot of drivers believing they have no choice.</p>
+        <p>The new Private Parking Code of Practice says a notice that isn't issued under the Protection of Freedoms Act mustn't call the charge a fine or a penalty (clause 8.1). MoneySavingExpert reports that byelaw sites, including some airports, may fall outside the Code, so how far that rule reaches airport drop-off charges isn't settled. Our guide <a href="/guides/new-private-parking-code/">The new Private Parking Code of Practice</a> explains what the Code covers.</p>
+
+        <h2>What the difference means for you</h2>
+        <ul>
+          <li><strong>You have a right to appeal.</strong> You appeal to the company first. If it says no, you can go to an independent appeals service, POPLA or the IAS, depending on the operator. See <a href="/guides/what-is-the-ias/">What is the IAS?</a> and <a href="/guides/what-is-popla/">What is POPLA?</a>.</li>
+          <li><strong>The charge is for the driver, not automatically for you.</strong> The driver is primarily liable. An operator that has fully complied with the Protection of Freedoms Act can pursue the registered keeper only in certain cases. At airports where byelaws cover parking, the land isn't "relevant land", so the keeper rules don't apply. See <a href="/guides/relevant-land-airport-pcns/">relevant land at airports</a> and <a href="/guides/keeper-liability/">keeper liability</a>.</li>
+          <li><strong>You shouldn't pay it by reflex.</strong> Paying generally ends your right to appeal.</li>
+          <li><strong>You shouldn't ignore it either.</strong> The company can still try to recover the charge, and a court claim has a deadline.</li>
+        </ul>
+        <p>If you've received a Notice to Keeper and want to check its deadline, read our <a href="/guides/notice-to-keeper-timing-rules/">guide to notice-to-keeper timing rules</a>.</p>
+
+        <h2>What to do next</h2>
+        <p>Start with <a href="/guides/how-to-appeal-an-airport-drop-off-pcn/">How to appeal an airport drop-off PCN</a>, or go straight to the free template for your airport: <a href="/heathrow-drop-off-charge-appeal/">Heathrow</a>, <a href="/gatwick-drop-off-charge-appeal/">Gatwick</a>, <a href="/stansted-drop-off-charge-appeal/">Stansted</a>, <a href="/luton-drop-off-charge-appeal/">Luton</a>, <a href="/manchester-drop-off-charge-appeal/">Manchester</a> or <a href="/birmingham-drop-off-charge-appeal/">Birmingham</a>.</p>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This guide is general information, not legal advice.
+        </div>
+
+        <details class="sources-section">
+          <summary>Sources</summary>
+          <ol>
+            <li><strong>Primary:</strong> Private Parking Code of Practice, MHCLG. <a href="https://assets.publishing.service.gov.uk/media/6b084c56091d49d03c56c0f8/Private_Parking_Code_of_Practice.pdf" target="_blank" rel="noreferrer">GOV.UK PDF</a></li>
+            <li><strong>Primary:</strong> Respond to a court claim for money, GOV.UK. <a href="https://www.gov.uk/respond-money-claim" target="_blank" rel="noreferrer">GOV.UK</a></li>
+            <li><strong>Primary:</strong> Challenging a parking ticket, GOV.UK. <a href="https://www.gov.uk/parking-tickets/challenging-a-ticket" target="_blank" rel="noreferrer">GOV.UK</a></li>
+            <li><strong>Secondary:</strong> Appealing a parking ticket, Citizens Advice. <a href="https://www.citizensadvice.org.uk/law-and-courts/parking-tickets/appealing-a-parking-ticket/" target="_blank" rel="noreferrer">Citizens Advice</a></li>
+            <li><strong>Secondary:</strong> How to challenge a parking ticket, Which? <a href="https://www.which.co.uk/consumer-rights/advice/appeal-a-parking-ticket" target="_blank" rel="noreferrer">Which?</a></li>
+            <li><strong>Secondary:</strong> How to appeal a Parking Charge Notice (PCN), RAC. <a href="https://www.rac.co.uk/drive/advice/driving-advice/how-to-appeal-a-parking-charge-notice-pcn/" target="_blank" rel="noreferrer">RAC</a></li>
+            <li><strong>Secondary:</strong> How to contest a parking ticket, Parkers. <a href="https://www.parkers.co.uk/car-advice/2011/how-to-contest-a-parking-ticket" target="_blank" rel="noreferrer">Parkers</a></li>
+            <li><strong>Secondary:</strong> Government's new Private Parking Code of Practice finalised, MoneySavingExpert, 2 December 2026. <a href="https://www.moneysavingexpert.com/news/2026/12/private-parking-government-code/" target="_blank" rel="noreferrer">MoneySavingExpert</a></li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

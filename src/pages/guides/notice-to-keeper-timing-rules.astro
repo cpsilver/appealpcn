@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostHeader from '../../components/BlogPostHeader.astro';
+import AppealLetter from '../../components/AppealLetter.astro';
+import { CODE_START_DATE, CODE_START_DATE_ISO } from '../../data/code';
+
+const pageTitle = "Notice-to-keeper timing rules and how operators get them wrong | AppealAirportPCN";
+const headline = "Notice-to-keeper timing rules and how operators get them wrong";
+const description = "A notice to keeper has to reach you within strict time limits. Here's how the 14-day rule works, how to count it, and what to do if yours arrived late.";
+const canonical = "https://appealairportpcn.co.uk/guides/notice-to-keeper-timing-rules/";
+const codeHasStarted = new Date(CODE_START_DATE_ISO).getTime() <= Date.now();
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": headline,
+    "description": description,
+    "mainEntityOfPage": canonical,
+    "author": { "@type": "Organization", "name": "AppealAirportPCN" },
+    "publisher": { "@type": "Organization", "name": "AppealAirportPCN.co.uk" },
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://appealairportpcn.co.uk/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://appealairportpcn.co.uk/guides/" },
+      { "@type": "ListItem", "position": 3, "name": headline, "item": canonical }
+    ]
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={description} canonical={canonical} schema={schema}>
+  <BlogPostHeader
+    title={headline}
+    breadcrumbLabel="Notice-to-keeper timing"
+    breadcrumbHref="/guides/notice-to-keeper-timing-rules/"
+    updatedDate="20 December 2026"
+  />
+  <main>
+    <div class="wrap">
+      <article class="blog-post">
+        <p>If a parking operator wants to claim from you as the registered keeper, it has to follow a strict timetable. The key rule is this. When nobody put a ticket on your car or handed you one at the time, the notice to keeper has to be delivered within 14 days of the parking ending. If it isn't, the operator can't use the keeper route.</p>
+        <p>This guide explains how to count those days, why the date printed on a letter isn't always the date that matters, and where operators can slip up. At the end there's a short paragraph you can add to your appeal if your dates don't add up. Plenty of readers' dates will be fine, and that's OK. The template works without this extra step.</p>
+
+        <h2>Where this fits</h2>
+        <p>Our airport templates lead with a different argument. At airports where byelaws cover parking, the land isn't "relevant land", and the Protection of Freedoms Act ("POFA") keeper rules don't apply at all. See <a href="/guides/relevant-land-airport-pcns/">our guide to relevant land at airports</a> for how that works.</p>
+        <p>The timing rules are a second line of defence. They matter if an operator relies on POFA anyway, and at any site where the land is relevant land.</p>
+
+        <h2>What is a notice to keeper?</h2>
+        <p>It's the letter an operator sends to the registered keeper to say a charge is unpaid. It invites the keeper to pay, or to name the driver if they weren't driving. It's the step that lets an operator try to claim from the keeper under POFA. Our guide <a href="/guides/what-is-pofa-and-why-it-matters/">What is POFA, and why does it matter?</a> explains the wider picture. The parking charge itself isn't a government fine; see <a href="/guides/is-a-private-parking-charge-a-fine/">our guide to private parking charges and fines</a> for the distinction.</p>
+
+        <h2>The 14-day rule</h2>
+        <p>If no ticket was left on your car or handed to you at the time, paragraph 9 of Schedule 4 applies. The notice has to be given within 14 days, starting from the day after the parking ended. A notice sent by post only counts if it's delivered within that period, and it's presumed to arrive on the second working day after posting, unless the contrary is proved. Working days exclude Saturdays, Sundays and public holidays in England and Wales.</p>
+        <p>The 14 days are calendar days. The working-day count only applies to when the letter is presumed to have arrived.</p>
+        <p>Here's how it works. Say your parking ended on Tuesday 6 October.</p>
+        <ul>
+          <li>The 14 days start on Wednesday 7 October (day 1) and end on Tuesday 20 October (day 14).</li>
+          <li>If the notice was posted on Friday 16 October, it's presumed delivered on Tuesday 20 October. That's in time.</li>
+          <li>If it was posted on Monday 19 October, it's presumed delivered on Wednesday 21 October. That's one day late.</li>
+        </ul>
+        <p>The letter could be dated Monday 12 October in both cases, which looks fine. The date that counts is the one it went in the post.</p>
+
+        <h2>If there was a ticket on your windscreen</h2>
+        <p>A different timetable applies. When a notice was handed over or left on the vehicle first, the notice to keeper has to arrive in the 28 days after the first 28 days. In plain terms, count the day after the windscreen notice as day 1. The keeper notice must arrive between day 29 and day 56.</p>
+
+        <h2>Other timing rules</h2>
+        <ul>
+          <li><strong>The DVLA request.</strong> The operator must have applied to the DVLA for your details within the same relevant period. The notice won't show when it did that.</li>
+          <li><strong>The date sent.</strong> The notice has to state the date it was sent, if it was posted.</li>
+          <li><strong>The 28 days.</strong> The operator can only claim from the keeper once 28 days have passed since the notice was given.</li>
+        </ul>
+
+        <h2>What the new Code adds</h2>
+        <p>{codeHasStarted
+          ? `The new Private Parking Code of Practice came into force on ${CODE_START_DATE}.`
+          : `The new Private Parking Code of Practice comes into force on ${CODE_START_DATE}.`
+        } GOV.UK says it applies on relevant land in England, Scotland and Wales. Two parts matter here:</p>
+        <ul>
+          <li>Operators must keep a record of the date a notice was posted, not just the date it was produced. The Code gives the date a third-party mail consolidator posted it as an example.</li>
+          <li>Failing to meet the Schedule 4 conditions forfeits the right to claim against the keeper under POFA.</li>
+        </ul>
+        <p>We think the posting rule exists because the date on a letter and the date it was posted aren't always the same. MoneySavingExpert reports that car parks run under byelaws, including some at airports, may fall outside the Code. Our guide to <a href="/guides/new-private-parking-code/">the new Private Parking Code of Practice</a> explains the scope.</p>
+
+        <h2>How operators get the timing wrong</h2>
+        <p>We can't say how often. Nobody publishes figures. What we can show is where the rules are easy to get wrong, and where appeals have succeeded.</p>
+        <ul>
+          <li><strong>Counting from the wrong day.</strong> The law counts from the day after the parking ended. Delays in getting data from the DVLA don't change that.</li>
+          <li><strong>Dating the letter on one day and posting it on another.</strong> The Code now tells operators to keep a record of the posting date for this reason.</li>
+          <li><strong>Treating "issued" as "delivered".</strong> The law requires delivery within the period. One appellant reported a POPLA assessor describing the test as issue within 14 days instead. We can't verify that, but the difference matters.</li>
+          <li><strong>Notices that are simply late.</strong> In one POPLA decision posted on a consumer forum, the assessor allowed an appeal because the notice was dated 24 days after the parking event.</li>
+          <li><strong>Leaving out the date sent.</strong> The statute requires it, so check yours has one.</li>
+        </ul>
+
+        <h2>Check your own notice in three steps</h2>
+        <ol>
+          <li><strong>Find when the parking ended.</strong> The notice should show the period of parking, such as your entry and exit times.</li>
+          <li><strong>Find when it was posted.</strong> The notice should state the date sent. If it doesn't, note the date it arrived and keep any postmark. That helps if the date is disputed.</li>
+          <li><strong>Count.</strong> Day 1 is the day after the parking ended, and day 14 is the last day. Then work out the presumed delivery date from the posting date.</li>
+        </ol>
+
+        <h2>If your dates don't add up</h2>
+        <p>Add this paragraph to your airport's appeal template, filling in the dates. It's written to work alongside the template. It says "even if Schedule 4 applied", so it doesn't contradict the argument that it doesn't.</p>
+        <AppealLetter title="Paragraph to add to your appeal" letterId="notice-to-keeper-timing-appeal" copyHint="Fill in the dates before sending">
+          <p>In any event, even if Schedule 4 to the Protection of Freedoms Act 2012 applied to this land, the Notice to Keeper was not delivered within the relevant period required by paragraph 9(4) and (5).</p>
+          <p>The period of parking ended on [date]. The relevant period of 14 days began on [next day] and ended on [last day]. Your notice is dated [date of notice]. [It was posted on [date of posting] / It reached me on [date received].] A notice sent by post is presumed to be delivered on the second working day after posting (paragraph 9(6)), which was [date]. That is after the relevant period ended.</p>
+          <p>The condition in paragraph 6 was therefore not met, and you have no right to recover the charge from the registered keeper under paragraph 4.</p>
+          <p>Please provide evidence of the date this notice was posted, and of the date you applied to the DVLA for my details as the keeper. Please cancel the Parking Charge Notice and confirm in writing.</p>
+          <p>If your notice also does not state the date it was sent, add this line: "The notice also does not state the date on which it was sent, as paragraph 9(2)(i) requires."</p>
+        </AppealLetter>
+        <p>Send it as set out in <a href="/guides/how-to-appeal-an-airport-drop-off-pcn/">How to appeal an airport drop-off PCN</a>. The operator may reply with proof of posting. If it rejects your appeal, you can take it to the IAS or POPLA. See <a href="/guides/what-is-the-ias/">What is the IAS?</a> and <a href="/guides/what-is-popla/">What is POPLA?</a>.</p>
+        <p>A late notice removes the keeper route. It doesn't stop the operator pursuing the actual driver, if it can show who that was.</p>
+
+        <h2>If your notice arrived late or at the wrong address</h2>
+        <p>That's a separate problem, and the Code covers it. Operators must consider an appeal made after the normal 28 days where there are exceptional circumstances, such as the notice going to the wrong address through no fault of yours or you only finding out about it later. When that applies, the appeal period restarts and any enforcement, including court action, must be paused. If an operator finds a new address, it should re-issue the notice at the original rate with a further 28 days to respond.</p>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This guide is general information, not legal advice.
+        </div>
+
+        <details class="sources-section">
+          <summary>Sources</summary>
+          <ol>
+            <li><strong>Primary:</strong> Protection of Freedoms Act 2012, Schedule 4. <a href="https://www.legislation.gov.uk/ukpga/2012/9/schedule/4" target="_blank" rel="noreferrer">Legislation.gov.uk</a></li>
+            <li><strong>Primary:</strong> The Private Parking Code of Practice, MHCLG, corrected version. <a href="https://assets.publishing.service.gov.uk/media/6b084c56091d49d03c56c0f8/Private_Parking_Code_of_Practice.pdf" target="_blank" rel="noreferrer">GOV.UK PDF</a></li>
+            <li><strong>Primary:</strong> Private Parking Code of Practice, GOV.UK. <a href="https://www.gov.uk/government/publications/private-parking-code-of-practice" target="_blank" rel="noreferrer">GOV.UK</a></li>
+            <li><strong>Secondary:</strong> Government's new Private Parking Code of Practice finalised, MoneySavingExpert, 2 December 2026. <a href="https://www.moneysavingexpert.com/news/2026/12/private-parking-government-code/" target="_blank" rel="noreferrer">MoneySavingExpert</a></li>
+            <li><strong>Community:</strong> MoneySavingExpert forum, POPLA decision where the notice was dated 24 days after parking. <a href="https://forums.moneysavingexpert.com/discussion/6338863/smart-parking-pcn-ammanford-popla-appeal-won/p1" target="_blank" rel="noreferrer">Forum discussion</a></li>
+            <li><strong>Community:</strong> MoneySavingExpert forum, "Do I take an unsuccessful POPLA appeal any further". <a href="https://forums.moneysavingexpert.com/discussion/6462015/do-i-take-an-unsuccessful-popla-appeal-any-further" target="_blank" rel="noreferrer">Forum discussion</a></li>
+          </ol>
+        </details>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

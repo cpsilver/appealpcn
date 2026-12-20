@@ -237,6 +237,8 @@ strong { font-weight: 600; }
 .guides-index-newest time { flex: 0 0 auto; color: var(--light); font-size: .9rem; }
 .guides-index-section { padding-top: 2rem; }
 .guides-index-section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -.02em; }
+.guides-index-section-full { width: 100%; }
+.blog-grid.blog-grid-full { grid-template-columns: minmax(0, 1fr); }
 .page-banner-meta {
   color: #fff;
   font-size: .72rem;
